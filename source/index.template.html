@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src __CONNECT__; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Unfought: Sun Tzu’s 13 chapters go to war</title>
+<meta name="description" content="169 battles between the 13 chapters of The Art of War, fought by simulated soldiers and drawn by an Ethereum contract. Pick two chapters and see who wins.">
+<meta name="theme-color" content="#17100d">
+__HOST__<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="bar">
+<a class="name" href="#top">Unfought</a>
+<nav><a href="#how">How it works</a><a href="#never">The unfought 13</a><a href="#wall">All 169</a><a href="#facts">Plain facts</a></nav>
+</header>
+
+<main>
+<noscript><p class="noscript">This page needs JavaScript to show the battles and to mint. The contract is <span class="addr">__ADDR__</span>.</p></noscript>
+
+<section id="top" class="pick">
+<div class="intro">
+<h1 tabindex="-1">Sun Tzu’s 13 chapters go to war. Pick two.</h1>
+<p id="prompt" aria-live="polite">Each slip is an army. Choose yours first, then the enemy.</p>
+</div>
+<div class="book">
+<div class="slips" id="slips">
+__SLIPS__
+</div>
+<div class="cord high" aria-hidden="true"></div>
+<div class="cord low" aria-hidden="true"></div>
+</div>
+</section>
+
+<section id="battle" class="battle" hidden>
+<img id="b-art" class="art" width="1200" height="1200" alt="">
+<div class="words">
+<p id="b-pair" class="pair"></p>
+<h1 id="b-verdict" tabindex="-1"></h1>
+<p id="b-story" class="story"></p>
+<div class="buttons">
+<button type="button" id="b-mint" class="solid" disabled>Checking Ethereum…</button>
+<button type="button" id="b-again" class="line">Pick two others</button>
+</div>
+<div id="b-note" class="note" role="status"></div>
+</div>
+</section>
+
+<section id="how" class="how">
+<div class="red"><img src="art/close-line.webp" width="1000" height="773" alt="Close-up of brush strokes that follow soldiers’ paths" loading="lazy"><div><h2>Every line follows a soldier</h2><p>760 a side, and the picture draws a sample of their paths. Each soldier moves the way its chapter teaches: fire spreads, water finds the gaps, spies start inside your camp.</p></div></div>
+<div class="ochre"><img src="art/close-bamboo.webp" width="1000" height="773" alt="Close-up of bamboo slips snapped across the middle" loading="lazy"><div><h2>The bamboo breaks where they fall</h2><p>The book itself pays for the war. Slips snap where the losses were heaviest.</p></div></div>
+<div class="blue"><img src="art/close-wall.webp" width="1000" height="773" alt="Close-up of a blue wall showing through broken slips" loading="lazy"><div><h2>The winner takes the wall</h2><p>Whoever loses fewer soldiers colours everything behind the slips.</p></div></div>
+</section>
+
+<section id="never" class="never">
+<div class="intro">
+<h2>Thirteen were never fought.</h2>
+<p>When a chapter meets itself, it knows the enemy and knows itself. Nobody attacks and the book stays whole. Sun Tzu called winning without fighting the greatest skill of all.</p>
+</div>
+<div class="row" tabindex="0" role="group" aria-label="The thirteen unfought battles">
+__PEACE__
+</div>
+</section>
+
+<section id="wall" class="wallpart">
+<div class="intro">
+<h2 id="wall-title">All 169 battles</h2>
+<div class="filters">
+<button type="button" data-filter="all" aria-pressed="true">All</button>
+<button type="button" data-filter="free" aria-pressed="false">Can be minted</button>
+<button type="button" data-filter="peace" aria-pressed="false">Unfought</button>
+</div>
+</div>
+<div class="wall" id="cells">
+__CELLS__
+</div>
+</section>
+
+<section id="facts" class="facts">
+<h2>Plain facts before you buy</h2>
+<div>
+<p><b>0.1 ETH, for ever</b>The price can’t change. Minting can’t be paused or closed once it opens.</p>
+<p><b>You choose the battle</b>All 169 are shown here. If two people want the same one, the first transaction gets it and the other loses only gas.</p>
+<p><b>The contract draws it</b>The picture lives on Ethereum. There is no image host, and the art is sealed, so nobody can change it.</p>
+<p><b>Fought in advance</b>The battles were simulated on a computer. The contract holds a sample of the soldiers’ recorded paths and draws from those.</p>
+<p><b>The artist keeps 20</b>Drawn at random before launch, including 4 of the unfought 13. That draw can’t be checked on-chain.</p>
+<p><b>Some may never sell</b>Nobody has promised to mint what is left over, and this page has no resale market. This is art, not an investment.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<div>
+<p class="by">Unfought, by Gareth Oyston</p>
+<p>Contract: <a class="addr" href="https://etherscan.io/address/__ADDR__" target="_blank" rel="noopener noreferrer">__ADDR__</a></p>
+<p>This page will never ask for your recovery phrase or private key.</p>
+</div>
+<div>
+<p>A <a href="https://machinequotient.com" target="_blank" rel="noopener noreferrer">Machine Quotient</a> project. Machine Quotient Ltd, registered in England and Wales, company number 17444151. Registered office: 71-75 Shelton Street, Covent Garden, London WC2H 9JQ.</p>
+<p>To show what has been minted, your browser asks public Ethereum nodes directly. They see your network address and, if you try to mint, may see your account, the battle and the transaction. GitHub, which hosts this page, sees your network address too.</p>
+</div>
+</footer>
+
+<dialog id="wallets" aria-labelledby="w-title">
+<h2 id="w-title">Which wallet?</h2>
+<div id="w-list"></div>
+<button type="button" id="w-cancel" class="line">Cancel</button>
+</dialog>
+</body>
+</html>

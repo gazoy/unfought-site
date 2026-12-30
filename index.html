@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://ethereum-rpc.publicnode.com https://rpc.mevblocker.io https://eth.rpc.blxrbdn.com https://eth.blockrazor.xyz; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Unfought: Sun Tzu’s 13 chapters go to war</title>
+<meta name="description" content="169 battles between the 13 chapters of The Art of War, fought by simulated soldiers and drawn by an Ethereum contract. Pick two chapters and see who wins.">
+<meta name="theme-color" content="#17100d">
+<link rel="canonical" href="https://www.unfought.art/">
+<meta property="og:url" content="https://www.unfought.art/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unfought">
+<meta property="og:description" content="Sun Tzu’s 13 chapters go to war. Pick two.">
+<meta property="og:image" content="https://www.unfought.art/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="bar">
+<a class="name" href="#top">Unfought</a>
+<nav><a href="#how">How it works</a><a href="#never">The unfought 13</a><a href="#wall">All 169</a><a href="#facts">Plain facts</a></nav>
+</header>
+
+<main>
+<noscript><p class="noscript">This page needs JavaScript to show the battles and to mint. The contract is <span class="addr">0xdd89e1f5cD5c448Fa79C9338D8319A1D29aae2C5</span>.</p></noscript>
+
+<section id="top" class="pick">
+<div class="intro">
+<h1 tabindex="-1">Sun Tzu’s 13 chapters go to war. Pick two.</h1>
+<p id="prompt" aria-live="polite">Each slip is an army. Choose yours first, then the enemy.</p>
+</div>
+<div class="book">
+<div class="slips" id="slips">
+<button type="button" class="slip c1" data-n="1" aria-pressed="false" aria-label="Laying Plans"><span class="zh" lang="zh-Hant">始計</span><span class="en">Laying Plans</span><span class="n">1</span></button>
+<button type="button" class="slip c2" data-n="2" aria-pressed="false" aria-label="Waging War"><span class="zh" lang="zh-Hant">作戰</span><span class="en">Waging War</span><span class="n">2</span></button>
+<button type="button" class="slip c3" data-n="3" aria-pressed="false" aria-label="Attack by Stratagem"><span class="zh" lang="zh-Hant">謀攻</span><span class="en">Attack by Stratagem</span><span class="n">3</span></button>
+<button type="button" class="slip c4" data-n="4" aria-pressed="false" aria-label="Dispositions"><span class="zh" lang="zh-Hant">軍形</span><span class="en">Dispositions</span><span class="n">4</span></button>
+<button type="button" class="slip c5" data-n="5" aria-pressed="false" aria-label="Momentum"><span class="zh" lang="zh-Hant">兵勢</span><span class="en">Momentum</span><span class="n">5</span></button>
+<button type="button" class="slip c6" data-n="6" aria-pressed="false" aria-label="Empty and Full"><span class="zh" lang="zh-Hant">虛實</span><span class="en">Empty and Full</span><span class="n">6</span></button>
+<button type="button" class="slip c7" data-n="7" aria-pressed="false" aria-label="Manoeuvre"><span class="zh" lang="zh-Hant">軍爭</span><span class="en">Manoeuvre</span><span class="n">7</span></button>
+<button type="button" class="slip c8" data-n="8" aria-pressed="false" aria-label="Nine Changes"><span class="zh" lang="zh-Hant">九變</span><span class="en">Nine Changes</span><span class="n">8</span></button>
+<button type="button" class="slip c9" data-n="9" aria-pressed="false" aria-label="On the March"><span class="zh" lang="zh-Hant">行軍</span><span class="en">On the March</span><span class="n">9</span></button>
+<button type="button" class="slip c10" data-n="10" aria-pressed="false" aria-label="Terrain"><span class="zh" lang="zh-Hant">地形</span><span class="en">Terrain</span><span class="n">10</span></button>
+<button type="button" class="slip c11" data-n="11" aria-pressed="false" aria-label="Nine Grounds"><span class="zh" lang="zh-Hant">九地</span><span class="en">Nine Grounds</span><span class="n">11</span></button>
+<button type="button" class="slip c12" data-n="12" aria-pressed="false" aria-label="Attack by Fire"><span class="zh" lang="zh-Hant">火攻</span><span class="en">Attack by Fire</span><span class="n">12</span></button>
+<button type="button" class="slip c13" data-n="13" aria-pressed="false" aria-label="Using Spies"><span class="zh" lang="zh-Hant">用間</span><span class="en">Using Spies</span><span class="n">13</span></button>
+</div>
+<div class="cord high" aria-hidden="true"></div>
+<div class="cord low" aria-hidden="true"></div>
+</div>
+</section>
+
+<section id="battle" class="battle" hidden>
+<img id="b-art" class="art" width="1200" height="1200" alt="">
+<div class="words">
+<p id="b-pair" class="pair"></p>
+<h1 id="b-verdict" tabindex="-1"></h1>
+<p id="b-story" class="story"></p>
+<div class="buttons">
+<button type="button" id="b-mint" class="solid" disabled>Checking Ethereum…</button>
+<button type="button" id="b-again" class="line">Pick two others</button>
+</div>
+<div id="b-note" class="note" role="status"></div>
+</div>
+</section>
+
+<section id="how" class="how">
+<div class="red"><img src="art/close-line.webp" width="1000" height="773" alt="Close-up of brush strokes that follow soldiers’ paths" loading="lazy"><div><h2>Every line follows a soldier</h2><p>760 a side, and the picture draws a sample of their paths. Each soldier moves the way its chapter teaches: fire spreads, water finds the gaps, spies start inside your camp.</p></div></div>
+<div class="ochre"><img src="art/close-bamboo.webp" width="1000" height="773" alt="Close-up of bamboo slips snapped across the middle" loading="lazy"><div><h2>The bamboo breaks where they fall</h2><p>The book itself pays for the war. Slips snap where the losses were heaviest.</p></div></div>
+<div class="blue"><img src="art/close-wall.webp" width="1000" height="773" alt="Close-up of a blue wall showing through broken slips" loading="lazy"><div><h2>The winner takes the wall</h2><p>Whoever loses fewer soldiers colours everything behind the slips.</p></div></div>
+</section>
+
+<section id="never" class="never">
+<div class="intro">
+<h2>Thirteen were never fought.</h2>
+<p>When a chapter meets itself, it knows the enemy and knows itself. Nobody attacks and the book stays whole. Sun Tzu called winning without fighting the greatest skill of all.</p>
+</div>
+<div class="row" tabindex="0" role="group" aria-label="The thirteen unfought battles">
+<a href="#battle-1"><img src="art/small/1.webp" width="600" height="600" loading="lazy" alt="#1: Laying Plans, unfought"></a>
+<a href="#battle-15"><img src="art/small/15.webp" width="600" height="600" loading="lazy" alt="#15: Waging War, unfought"></a>
+<a href="#battle-29"><img src="art/small/29.webp" width="600" height="600" loading="lazy" alt="#29: Attack by Stratagem, unfought"></a>
+<a href="#battle-43"><img src="art/small/43.webp" width="600" height="600" loading="lazy" alt="#43: Dispositions, unfought"></a>
+<a href="#battle-57"><img src="art/small/57.webp" width="600" height="600" loading="lazy" alt="#57: Momentum, unfought"></a>
+<a href="#battle-71"><img src="art/small/71.webp" width="600" height="600" loading="lazy" alt="#71: Empty and Full, unfought"></a>
+<a href="#battle-85"><img src="art/small/85.webp" width="600" height="600" loading="lazy" alt="#85: Manoeuvre, unfought"></a>
+<a href="#battle-99"><img src="art/small/99.webp" width="600" height="600" loading="lazy" alt="#99: Nine Changes, unfought"></a>
+<a href="#battle-113"><img src="art/small/113.webp" width="600" height="600" loading="lazy" alt="#113: On the March, unfought"></a>
+<a href="#battle-127"><img src="art/small/127.webp" width="600" height="600" loading="lazy" alt="#127: Terrain, unfought"></a>
+<a href="#battle-141"><img src="art/small/141.webp" width="600" height="600" loading="lazy" alt="#141: Nine Grounds, unfought"></a>
+<a href="#battle-155"><img src="art/small/155.webp" width="600" height="600" loading="lazy" alt="#155: Attack by Fire, unfought"></a>
+<a href="#battle-169"><img src="art/small/169.webp" width="600" height="600" loading="lazy" alt="#169: Using Spies, unfought"></a>
+</div>
+</section>
+
+<section id="wall" class="wallpart">
+<div class="intro">
+<h2 id="wall-title">All 169 battles</h2>
+<div class="filters">
+<button type="button" data-filter="all" aria-pressed="true">All</button>
+<button type="button" data-filter="free" aria-pressed="false">Can be minted</button>
+<button type="button" data-filter="peace" aria-pressed="false">Unfought</button>
+</div>
+</div>
+<div class="wall" id="cells">
+<a href="#battle-1" data-id="1" class="r0 k0" aria-label="#1: Laying Plans, unfought"></a>
+<a href="#battle-2" data-id="2" class="r0 k1" aria-label="#2: Laying Plans against Waging War"></a>
+<a href="#battle-3" data-id="3" class="r0 k2" aria-label="#3: Laying Plans against Attack by Stratagem"></a>
+<a href="#battle-4" data-id="4" class="r0 k3" aria-label="#4: Laying Plans against Dispositions"></a>
+<a href="#battle-5" data-id="5" class="r0 k4" aria-label="#5: Laying Plans against Momentum"></a>
+<a href="#battle-6" data-id="6" class="r0 k5" aria-label="#6: Laying Plans against Empty and Full"></a>
+<a href="#battle-7" data-id="7" class="r0 k6" aria-label="#7: Laying Plans against Manoeuvre"></a>
+<a href="#battle-8" data-id="8" class="r0 k7" aria-label="#8: Laying Plans against Nine Changes"></a>
+<a href="#battle-9" data-id="9" class="r0 k8" aria-label="#9: Laying Plans against On the March"></a>
+<a href="#battle-10" data-id="10" class="r0 k9" aria-label="#10: Laying Plans against Terrain"></a>
+<a href="#battle-11" data-id="11" class="r0 k10" aria-label="#11: Laying Plans against Nine Grounds"></a>
+<a href="#battle-12" data-id="12" class="r0 k11" aria-label="#12: Laying Plans against Attack by Fire"></a>
+<a href="#battle-13" data-id="13" class="r0 k12" aria-label="#13: Laying Plans against Using Spies"></a>
+<a href="#battle-14" data-id="14" class="r1 k0" aria-label="#14: Waging War against Laying Plans"></a>
+<a href="#battle-15" data-id="15" class="r1 k1" aria-label="#15: Waging War, unfought"></a>
+<a href="#battle-16" data-id="16" class="r1 k2" aria-label="#16: Waging War against Attack by Stratagem"></a>
+<a href="#battle-17" data-id="17" class="r1 k3" aria-label="#17: Waging War against Dispositions"></a>
+<a href="#battle-18" data-id="18" class="r1 k4" aria-label="#18: Waging War against Momentum"></a>
+<a href="#battle-19" data-id="19" class="r1 k5" aria-label="#19: Waging War against Empty and Full"></a>
+<a href="#battle-20" data-id="20" class="r1 k6" aria-label="#20: Waging War against Manoeuvre"></a>
+<a href="#battle-21" data-id="21" class="r1 k7" aria-label="#21: Waging War against Nine Changes"></a>
+<a href="#battle-22" data-id="22" class="r1 k8" aria-label="#22: Waging War against On the March"></a>
+<a href="#battle-23" data-id="23" class="r1 k9" aria-label="#23: Waging War against Terrain"></a>
+<a href="#battle-24" data-id="24" class="r1 k10" aria-label="#24: Waging War against Nine Grounds"></a>
+<a href="#battle-25" data-id="25" class="r1 k11" aria-label="#25: Waging War against Attack by Fire"></a>
+<a href="#battle-26" data-id="26" class="r1 k12" aria-label="#26: Waging War against Using Spies"></a>
+<a href="#battle-27" data-id="27" class="r2 k0" aria-label="#27: Attack by Stratagem against Laying Plans"></a>
+<a href="#battle-28" data-id="28" class="r2 k1" aria-label="#28: Attack by Stratagem against Waging War"></a>
+<a href="#battle-29" data-id="29" class="r2 k2" aria-label="#29: Attack by Stratagem, unfought"></a>
+<a href="#battle-30" data-id="30" class="r2 k3" aria-label="#30: Attack by Stratagem against Dispositions"></a>
+<a href="#battle-31" data-id="31" class="r2 k4" aria-label="#31: Attack by Stratagem against Momentum"></a>
+<a href="#battle-32" data-id="32" class="r2 k5" aria-label="#32: Attack by Stratagem against Empty and Full"></a>
+<a href="#battle-33" data-id="33" class="r2 k6" aria-label="#33: Attack by Stratagem against Manoeuvre"></a>
+<a href="#battle-34" data-id="34" class="r2 k7" aria-label="#34: Attack by Stratagem against Nine Changes"></a>
+<a href="#battle-35" data-id="35" class="r2 k8" aria-label="#35: Attack by Stratagem against On the March"></a>
+<a href="#battle-36" data-id="36" class="r2 k9" aria-label="#36: Attack by Stratagem against Terrain"></a>
+<a href="#battle-37" data-id="37" class="r2 k10" aria-label="#37: Attack by Stratagem against Nine Grounds"></a>
+<a href="#battle-38" data-id="38" class="r2 k11" aria-label="#38: Attack by Stratagem against Attack by Fire"></a>
+<a href="#battle-39" data-id="39" class="r2 k12" aria-label="#39: Attack by Stratagem against Using Spies"></a>
+<a href="#battle-40" data-id="40" class="r3 k0" aria-label="#40: Dispositions against Laying Plans"></a>
+<a href="#battle-41" data-id="41" class="r3 k1" aria-label="#41: Dispositions against Waging War"></a>
+<a href="#battle-42" data-id="42" class="r3 k2" aria-label="#42: Dispositions against Attack by Stratagem"></a>
+<a href="#battle-43" data-id="43" class="r3 k3" aria-label="#43: Dispositions, unfought"></a>
+<a href="#battle-44" data-id="44" class="r3 k4" aria-label="#44: Dispositions against Momentum"></a>
+<a href="#battle-45" data-id="45" class="r3 k5" aria-label="#45: Dispositions against Empty and Full"></a>
+<a href="#battle-46" data-id="46" class="r3 k6" aria-label="#46: Dispositions against Manoeuvre"></a>
+<a href="#battle-47" data-id="47" class="r3 k7" aria-label="#47: Dispositions against Nine Changes"></a>
+<a href="#battle-48" data-id="48" class="r3 k8" aria-label="#48: Dispositions against On the March"></a>
+<a href="#battle-49" data-id="49" class="r3 k9" aria-label="#49: Dispositions against Terrain"></a>
+<a href="#battle-50" data-id="50" class="r3 k10" aria-label="#50: Dispositions against Nine Grounds"></a>
+<a href="#battle-51" data-id="51" class="r3 k11" aria-label="#51: Dispositions against Attack by Fire"></a>
+<a href="#battle-52" data-id="52" class="r3 k12" aria-label="#52: Dispositions against Using Spies"></a>
+<a href="#battle-53" data-id="53" class="r4 k0" aria-label="#53: Momentum against Laying Plans"></a>
+<a href="#battle-54" data-id="54" class="r4 k1" aria-label="#54: Momentum against Waging War"></a>
+<a href="#battle-55" data-id="55" class="r4 k2" aria-label="#55: Momentum against Attack by Stratagem"></a>
+<a href="#battle-56" data-id="56" class="r4 k3" aria-label="#56: Momentum against Dispositions"></a>
+<a href="#battle-57" data-id="57" class="r4 k4" aria-label="#57: Momentum, unfought"></a>
+<a href="#battle-58" data-id="58" class="r4 k5" aria-label="#58: Momentum against Empty and Full"></a>
+<a href="#battle-59" data-id="59" class="r4 k6" aria-label="#59: Momentum against Manoeuvre"></a>
+<a href="#battle-60" data-id="60" class="r4 k7" aria-label="#60: Momentum against Nine Changes"></a>
+<a href="#battle-61" data-id="61" class="r4 k8" aria-label="#61: Momentum against On the March"></a>
+<a href="#battle-62" data-id="62" class="r4 k9" aria-label="#62: Momentum against Terrain"></a>
+<a href="#battle-63" data-id="63" class="r4 k10" aria-label="#63: Momentum against Nine Grounds"></a>
+<a href="#battle-64" data-id="64" class="r4 k11" aria-label="#64: Momentum against Attack by Fire"></a>
+<a href="#battle-65" data-id="65" class="r4 k12" aria-label="#65: Momentum against Using Spies"></a>
+<a href="#battle-66" data-id="66" class="r5 k0" aria-label="#66: Empty and Full against Laying Plans"></a>
+<a href="#battle-67" data-id="67" class="r5 k1" aria-label="#67: Empty and Full against Waging War"></a>
+<a href="#battle-68" data-id="68" class="r5 k2" aria-label="#68: Empty and Full against Attack by Stratagem"></a>
+<a href="#battle-69" data-id="69" class="r5 k3" aria-label="#69: Empty and Full against Dispositions"></a>
+<a href="#battle-70" data-id="70" class="r5 k4" aria-label="#70: Empty and Full against Momentum"></a>
+<a href="#battle-71" data-id="71" class="r5 k5" aria-label="#71: Empty and Full, unfought"></a>
+<a href="#battle-72" data-id="72" class="r5 k6" aria-label="#72: Empty and Full against Manoeuvre"></a>
+<a href="#battle-73" data-id="73" class="r5 k7" aria-label="#73: Empty and Full against Nine Changes"></a>
+<a href="#battle-74" data-id="74" class="r5 k8" aria-label="#74: Empty and Full against On the March"></a>
+<a href="#battle-75" data-id="75" class="r5 k9" aria-label="#75: Empty and Full against Terrain"></a>
+<a href="#battle-76" data-id="76" class="r5 k10" aria-label="#76: Empty and Full against Nine Grounds"></a>
+<a href="#battle-77" data-id="77" class="r5 k11" aria-label="#77: Empty and Full against Attack by Fire"></a>
+<a href="#battle-78" data-id="78" class="r5 k12" aria-label="#78: Empty and Full against Using Spies"></a>
+<a href="#battle-79" data-id="79" class="r6 k0" aria-label="#79: Manoeuvre against Laying Plans"></a>
+<a href="#battle-80" data-id="80" class="r6 k1" aria-label="#80: Manoeuvre against Waging War"></a>
+<a href="#battle-81" data-id="81" class="r6 k2" aria-label="#81: Manoeuvre against Attack by Stratagem"></a>
+<a href="#battle-82" data-id="82" class="r6 k3" aria-label="#82: Manoeuvre against Dispositions"></a>
+<a href="#battle-83" data-id="83" class="r6 k4" aria-label="#83: Manoeuvre against Momentum"></a>
+<a href="#battle-84" data-id="84" class="r6 k5" aria-label="#84: Manoeuvre against Empty and Full"></a>
+<a href="#battle-85" data-id="85" class="r6 k6" aria-label="#85: Manoeuvre, unfought"></a>
+<a href="#battle-86" data-id="86" class="r6 k7" aria-label="#86: Manoeuvre against Nine Changes"></a>
+<a href="#battle-87" data-id="87" class="r6 k8" aria-label="#87: Manoeuvre against On the March"></a>
+<a href="#battle-88" data-id="88" class="r6 k9" aria-label="#88: Manoeuvre against Terrain"></a>
+<a href="#battle-89" data-id="89" class="r6 k10" aria-label="#89: Manoeuvre against Nine Grounds"></a>
+<a href="#battle-90" data-id="90" class="r6 k11" aria-label="#90: Manoeuvre against Attack by Fire"></a>
+<a href="#battle-91" data-id="91" class="r6 k12" aria-label="#91: Manoeuvre against Using Spies"></a>
+<a href="#battle-92" data-id="92" class="r7 k0" aria-label="#92: Nine Changes against Laying Plans"></a>
+<a href="#battle-93" data-id="93" class="r7 k1" aria-label="#93: Nine Changes against Waging War"></a>
+<a href="#battle-94" data-id="94" class="r7 k2" aria-label="#94: Nine Changes against Attack by Stratagem"></a>
+<a href="#battle-95" data-id="95" class="r7 k3" aria-label="#95: Nine Changes against Dispositions"></a>
+<a href="#battle-96" data-id="96" class="r7 k4" aria-label="#96: Nine Changes against Momentum"></a>
+<a href="#battle-97" data-id="97" class="r7 k5" aria-label="#97: Nine Changes against Empty and Full"></a>
+<a href="#battle-98" data-id="98" class="r7 k6" aria-label="#98: Nine Changes against Manoeuvre"></a>
+<a href="#battle-99" data-id="99" class="r7 k7" aria-label="#99: Nine Changes, unfought"></a>
+<a href="#battle-100" data-id="100" class="r7 k8" aria-label="#100: Nine Changes against On the March"></a>
+<a href="#battle-101" data-id="101" class="r7 k9" aria-label="#101: Nine Changes against Terrain"></a>
+<a href="#battle-102" data-id="102" class="r7 k10" aria-label="#102: Nine Changes against Nine Grounds"></a>
+<a href="#battle-103" data-id="103" class="r7 k11" aria-label="#103: Nine Changes against Attack by Fire"></a>
+<a href="#battle-104" data-id="104" class="r7 k12" aria-label="#104: Nine Changes against Using Spies"></a>
+<a href="#battle-105" data-id="105" class="r8 k0" aria-label="#105: On the March against Laying Plans"></a>
+<a href="#battle-106" data-id="106" class="r8 k1" aria-label="#106: On the March against Waging War"></a>
+<a href="#battle-107" data-id="107" class="r8 k2" aria-label="#107: On the March against Attack by Stratagem"></a>
+<a href="#battle-108" data-id="108" class="r8 k3" aria-label="#108: On the March against Dispositions"></a>
+<a href="#battle-109" data-id="109" class="r8 k4" aria-label="#109: On the March against Momentum"></a>
+<a href="#battle-110" data-id="110" class="r8 k5" aria-label="#110: On the March against Empty and Full"></a>
+<a href="#battle-111" data-id="111" class="r8 k6" aria-label="#111: On the March against Manoeuvre"></a>
+<a href="#battle-112" data-id="112" class="r8 k7" aria-label="#112: On the March against Nine Changes"></a>
+<a href="#battle-113" data-id="113" class="r8 k8" aria-label="#113: On the March, unfought"></a>
+<a href="#battle-114" data-id="114" class="r8 k9" aria-label="#114: On the March against Terrain"></a>
+<a href="#battle-115" data-id="115" class="r8 k10" aria-label="#115: On the March against Nine Grounds"></a>
+<a href="#battle-116" data-id="116" class="r8 k11" aria-label="#116: On the March against Attack by Fire"></a>
+<a href="#battle-117" data-id="117" class="r8 k12" aria-label="#117: On the March against Using Spies"></a>
+<a href="#battle-118" data-id="118" class="r9 k0" aria-label="#118: Terrain against Laying Plans"></a>
+<a href="#battle-119" data-id="119" class="r9 k1" aria-label="#119: Terrain against Waging War"></a>
+<a href="#battle-120" data-id="120" class="r9 k2" aria-label="#120: Terrain against Attack by Stratagem"></a>
+<a href="#battle-121" data-id="121" class="r9 k3" aria-label="#121: Terrain against Dispositions"></a>
+<a href="#battle-122" data-id="122" class="r9 k4" aria-label="#122: Terrain against Momentum"></a>
+<a href="#battle-123" data-id="123" class="r9 k5" aria-label="#123: Terrain against Empty and Full"></a>
+<a href="#battle-124" data-id="124" class="r9 k6" aria-label="#124: Terrain against Manoeuvre"></a>
+<a href="#battle-125" data-id="125" class="r9 k7" aria-label="#125: Terrain against Nine Changes"></a>
+<a href="#battle-126" data-id="126" class="r9 k8" aria-label="#126: Terrain against On the March"></a>
+<a href="#battle-127" data-id="127" class="r9 k9" aria-label="#127: Terrain, unfought"></a>
+<a href="#battle-128" data-id="128" class="r9 k10" aria-label="#128: Terrain against Nine Grounds"></a>
+<a href="#battle-129" data-id="129" class="r9 k11" aria-label="#129: Terrain against Attack by Fire"></a>
+<a href="#battle-130" data-id="130" class="r9 k12" aria-label="#130: Terrain against Using Spies"></a>
+<a href="#battle-131" data-id="131" class="r10 k0" aria-label="#131: Nine Grounds against Laying Plans"></a>
+<a href="#battle-132" data-id="132" class="r10 k1" aria-label="#132: Nine Grounds against Waging War"></a>
+<a href="#battle-133" data-id="133" class="r10 k2" aria-label="#133: Nine Grounds against Attack by Stratagem"></a>
+<a href="#battle-134" data-id="134" class="r10 k3" aria-label="#134: Nine Grounds against Dispositions"></a>
+<a href="#battle-135" data-id="135" class="r10 k4" aria-label="#135: Nine Grounds against Momentum"></a>
+<a href="#battle-136" data-id="136" class="r10 k5" aria-label="#136: Nine Grounds against Empty and Full"></a>
+<a href="#battle-137" data-id="137" class="r10 k6" aria-label="#137: Nine Grounds against Manoeuvre"></a>
+<a href="#battle-138" data-id="138" class="r10 k7" aria-label="#138: Nine Grounds against Nine Changes"></a>
+<a href="#battle-139" data-id="139" class="r10 k8" aria-label="#139: Nine Grounds against On the March"></a>
+<a href="#battle-140" data-id="140" class="r10 k9" aria-label="#140: Nine Grounds against Terrain"></a>
+<a href="#battle-141" data-id="141" class="r10 k10" aria-label="#141: Nine Grounds, unfought"></a>
+<a href="#battle-142" data-id="142" class="r10 k11" aria-label="#142: Nine Grounds against Attack by Fire"></a>
+<a href="#battle-143" data-id="143" class="r10 k12" aria-label="#143: Nine Grounds against Using Spies"></a>
+<a href="#battle-144" data-id="144" class="r11 k0" aria-label="#144: Attack by Fire against Laying Plans"></a>
+<a href="#battle-145" data-id="145" class="r11 k1" aria-label="#145: Attack by Fire against Waging War"></a>
+<a href="#battle-146" data-id="146" class="r11 k2" aria-label="#146: Attack by Fire against Attack by Stratagem"></a>
+<a href="#battle-147" data-id="147" class="r11 k3" aria-label="#147: Attack by Fire against Dispositions"></a>
+<a href="#battle-148" data-id="148" class="r11 k4" aria-label="#148: Attack by Fire against Momentum"></a>
+<a href="#battle-149" data-id="149" class="r11 k5" aria-label="#149: Attack by Fire against Empty and Full"></a>
+<a href="#battle-150" data-id="150" class="r11 k6" aria-label="#150: Attack by Fire against Manoeuvre"></a>
+<a href="#battle-151" data-id="151" class="r11 k7" aria-label="#151: Attack by Fire against Nine Changes"></a>
+<a href="#battle-152" data-id="152" class="r11 k8" aria-label="#152: Attack by Fire against On the March"></a>
+<a href="#battle-153" data-id="153" class="r11 k9" aria-label="#153: Attack by Fire against Terrain"></a>
+<a href="#battle-154" data-id="154" class="r11 k10" aria-label="#154: Attack by Fire against Nine Grounds"></a>
+<a href="#battle-155" data-id="155" class="r11 k11" aria-label="#155: Attack by Fire, unfought"></a>
+<a href="#battle-156" data-id="156" class="r11 k12" aria-label="#156: Attack by Fire against Using Spies"></a>
+<a href="#battle-157" data-id="157" class="r12 k0" aria-label="#157: Using Spies against Laying Plans"></a>
+<a href="#battle-158" data-id="158" class="r12 k1" aria-label="#158: Using Spies against Waging War"></a>
+<a href="#battle-159" data-id="159" class="r12 k2" aria-label="#159: Using Spies against Attack by Stratagem"></a>
+<a href="#battle-160" data-id="160" class="r12 k3" aria-label="#160: Using Spies against Dispositions"></a>
+<a href="#battle-161" data-id="161" class="r12 k4" aria-label="#161: Using Spies against Momentum"></a>
+<a href="#battle-162" data-id="162" class="r12 k5" aria-label="#162: Using Spies against Empty and Full"></a>
+<a href="#battle-163" data-id="163" class="r12 k6" aria-label="#163: Using Spies against Manoeuvre"></a>
+<a href="#battle-164" data-id="164" class="r12 k7" aria-label="#164: Using Spies against Nine Changes"></a>
+<a href="#battle-165" data-id="165" class="r12 k8" aria-label="#165: Using Spies against On the March"></a>
+<a href="#battle-166" data-id="166" class="r12 k9" aria-label="#166: Using Spies against Terrain"></a>
+<a href="#battle-167" data-id="167" class="r12 k10" aria-label="#167: Using Spies against Nine Grounds"></a>
+<a href="#battle-168" data-id="168" class="r12 k11" aria-label="#168: Using Spies against Attack by Fire"></a>
+<a href="#battle-169" data-id="169" class="r12 k12" aria-label="#169: Using Spies, unfought"></a>
+</div>
+</section>
+
+<section id="facts" class="facts">
+<h2>Plain facts before you buy</h2>
+<div>
+<p><b>0.1 ETH, for ever</b>The price can’t change. Minting can’t be paused or closed once it opens.</p>
+<p><b>You choose the battle</b>All 169 are shown here. If two people want the same one, the first transaction gets it and the other loses only gas.</p>
+<p><b>The contract draws it</b>The picture lives on Ethereum. There is no image host, and the art is sealed, so nobody can change it.</p>
+<p><b>Fought in advance</b>The battles were simulated on a computer. The contract holds a sample of the soldiers’ recorded paths and draws from those.</p>
+<p><b>The artist keeps 20</b>Drawn at random before launch, including 4 of the unfought 13. That draw can’t be checked on-chain.</p>
+<p><b>Some may never sell</b>Nobody has promised to mint what is left over, and this page has no resale market. This is art, not an investment.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<div>
+<p class="by">Unfought, by Gareth Oyston</p>
+<p>Contract: <a class="addr" href="https://etherscan.io/address/0xdd89e1f5cD5c448Fa79C9338D8319A1D29aae2C5" target="_blank" rel="noopener noreferrer">0xdd89e1f5cD5c448Fa79C9338D8319A1D29aae2C5</a></p>
+<p>This page will never ask for your recovery phrase or private key.</p>
+</div>
+<div>
+<p>A <a href="https://machinequotient.com" target="_blank" rel="noopener noreferrer">Machine Quotient</a> project. Machine Quotient Ltd, registered in England and Wales, company number 17444151. Registered office: 71-75 Shelton Street, Covent Garden, London WC2H 9JQ.</p>
+<p>To show what has been minted, your browser asks public Ethereum nodes directly. They see your network address and, if you try to mint, may see your account, the battle and the transaction. GitHub, which hosts this page, sees your network address too.</p>
+</div>
+</footer>
+
+<dialog id="wallets" aria-labelledby="w-title">
+<h2 id="w-title">Which wallet?</h2>
+<div id="w-list"></div>
+<button type="button" id="w-cancel" class="line">Cancel</button>
+</dialog>
+</body>
+</html>
